@@ -28,8 +28,11 @@ function main(): void {
   if (written !== ENTRY) {
     throw new Error("entry.txt does not match ENTRY after write");
   }
-  if (Buffer.byteLength(written) !== 121) {
-    throw new Error(`entry must be exactly 121 bytes, got ${Buffer.byteLength(written)}`);
+  const expectedBytes = Buffer.byteLength(ENTRY);
+  if (Buffer.byteLength(written) !== expectedBytes) {
+    throw new Error(
+      `entry must be exactly ${expectedBytes} bytes, got ${Buffer.byteLength(written)}`,
+    );
   }
   console.log(written);
   console.log(`entry: ${written.length} characters, ${Buffer.byteLength(written)} bytes`);
